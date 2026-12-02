@@ -1,0 +1,148 @@
+:root {
+  font-family: 'Segoe UI', sans-serif;
+  color: #39432F;
+  background: #F2EDE1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --olive: #596342;
+  --olive-mid: #727D56;
+  --olive-dark: #39432F;
+  --sage: #A6AD8B;
+  --ivory: #F2EDE1;
+  --sand: #D8CBB5;
+  --paper: #FFFCF5;
+  --muted: #706E61;
+  --line: #DED5C4;
+  --error: #914D3C;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; background: var(--ivory); }
+button, input, textarea { font: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--sage); outline-offset: 2px; }
+.app-shell { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 320px;
+  margin: 24px 0 0;
+  padding: 54px 58px;
+  overflow: hidden;
+  border: 1px solid #39432F30;
+  border-radius: 24px;
+  background: linear-gradient(118deg, var(--olive-dark) 0%, var(--olive) 66%, var(--olive-mid) 100%);
+  color: var(--ivory);
+  box-shadow: 0 18px 42px #39432f22;
+}
+.hero-copy { position: relative; z-index: 1; max-width: 680px; }
+.eyebrow { margin: 0 0 10px; color: var(--olive-mid); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.hero .eyebrow { color: var(--sage); }
+h1, h2, h3, h4, p { margin-top: 0; }
+h1, h2, h3 { font-family: 'Segoe UI', sans-serif; }
+h1 { max-width: 630px; margin-bottom: 16px; color: var(--ivory); font-size: clamp(38px, 5vw, 62px); font-weight: 600; line-height: 1.04; letter-spacing: -.045em; }
+.hero-copy > p:last-child { max-width: 550px; margin-bottom: 0; color: #F2EDE1D9; font-size: 16px; line-height: 1.7; }
+.hero-photo {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 38%;
+  overflow: hidden;
+  border-left: 1px solid #F2EDE130;
+  border-radius: 42% 0 0 42% / 100% 0 0 100%;
+  background: var(--olive-dark);
+  box-shadow: -16px 0 48px #20271926;
+}
+.hero-photo::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #39432F55, #39432F10 55%, #39432F25);
+  content: '';
+}
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 52% center; filter: saturate(.78) sepia(.16); }
+.hero-attribution {
+  position: absolute;
+  right: 18px;
+  bottom: 15px;
+  z-index: 1;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #202719a6;
+  color: var(--ivory);
+  font-size: 10px;
+  text-decoration: none;
+}
+.hero-attribution:hover { text-decoration: underline; }
+.create-panel { margin: 38px 0 64px; padding: 32px; border: 1px solid var(--sand); border-radius: 20px; background: var(--paper); box-shadow: 0 12px 34px #39432f0c; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
+.section-heading .eyebrow { margin-bottom: 6px; }
+.section-heading h2 { margin-bottom: 0; color: var(--olive-dark); font-size: 28px; font-weight: 650; letter-spacing: -.035em; }
+.section-heading > p { max-width: 300px; margin-bottom: 3px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+.workshop-form, .registration-form { display: grid; gap: 16px; }
+label { display: grid; gap: 7px; color: var(--olive-dark); font-size: 12px; font-weight: 650; }
+input, textarea { width: 100%; min-height: 45px; padding: 10px 12px; border: 1px solid var(--sand); border-radius: 9px; background: #FFFEFA; color: var(--olive-dark); }
+input::placeholder, textarea::placeholder { color: #858273; }
+textarea { resize: vertical; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.button { min-height: 42px; padding: 10px 17px; border: 0; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; transition: transform .15s ease, background .15s ease, box-shadow .15s ease; }
+.button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 5px 12px #39432f22; }
+.button:disabled { cursor: wait; opacity: .6; }
+.button-primary { justify-self: start; padding-inline: 21px; background: var(--olive); color: var(--ivory); }
+.button-primary:hover:not(:disabled) { background: var(--olive-dark); }
+.button-secondary { background: var(--olive-mid); color: var(--ivory); }
+.button-secondary:hover:not(:disabled) { background: var(--olive); }
+.button-quiet { min-height: 34px; padding: 6px 10px; border: 1px solid var(--sand); background: transparent; color: var(--olive-dark); }
+.form-error, .form-success { margin: 0; font-size: 13px; }
+.form-error { color: var(--error); }
+.form-success { color: var(--olive); }
+.list-section { margin-bottom: 70px; }
+.list-heading { margin-bottom: 22px; }
+.count-label { padding: 7px 12px; border: 1px solid var(--sand); border-radius: 100px; background: #FFFCF5A8; color: var(--olive-dark); font-size: 12px; }
+.workshop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.workshop-card { padding: 23px; border: 1px solid var(--sand); border-radius: 17px; background: var(--paper); box-shadow: 0 8px 25px #39432f0d; }
+.workshop-card-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.workshop-card h3 { margin: 0; color: var(--olive-dark); font-size: 21px; font-weight: 650; letter-spacing: -.03em; }
+.workshop-card .eyebrow { margin-bottom: 6px; }
+.status-pill { flex: 0 0 auto; padding: 7px 10px; border-radius: 100px; font-size: 10px; font-weight: 700; }
+.status-open { background: #A6AD8B45; color: var(--olive-dark); }
+.status-full { background: #D8CBB580; color: #5C5141; }
+.workshop-description { margin: 13px 0 16px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.seat-count { padding: 13px 14px; border: 1px solid #A6AD8B55; border-radius: 10px; background: #A6AD8B20; color: var(--muted); font-size: 12px; }
+.seat-count strong { color: var(--olive-dark); font-size: 18px; }
+.registrations { margin: 20px 0; }
+.registrations h4, .registration-form h4 { margin-bottom: 10px; color: var(--olive-dark); font-size: 13px; }
+.registrations ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.registrations li { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid #DED5C480; font-size: 12px; }
+.registrations li span { display: grid; gap: 3px; color: var(--olive-dark); }
+.registrations small { color: var(--muted); }
+.registration-form { margin-top: 20px; padding-top: 19px; border-top: 1px solid var(--line); }
+.registration-form .button { justify-self: start; }
+.state-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; min-height: 120px; padding: 24px; border: 1px dashed var(--sand); border-radius: 15px; background: #FFFCF599; color: var(--muted); }
+.state-panel p { margin: 0; }
+.state-error { border-color: #C89C86; color: var(--error); }
+.page-footer { display: flex; justify-content: center; gap: 8px; padding: 24px 0 34px; border-top: 1px solid var(--sand); color: var(--olive); font-size: 11px; }
+.page-footer span { color: var(--olive-mid); }
+
+@media (max-width: 760px) {
+  .app-shell { width: min(100% - 32px, 600px); }
+  .hero { min-height: 255px; padding: 38px 30px; }
+  .hero-photo { width: 35%; }
+  .hero-copy { max-width: 72%; }
+  .create-panel { padding: 24px 20px; }
+  .workshop-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .app-shell { width: min(100% - 24px, 440px); }
+  .hero { min-height: 245px; margin-top: 12px; padding: 32px 23px; border-radius: 18px; }
+  .hero-copy { max-width: 100%; }
+  .hero-photo { width: 42%; opacity: .62; }
+  .hero-attribution { right: 7px; bottom: 7px; font-size: 8px; }
+  h1 { position: relative; z-index: 1; font-size: clamp(36px, 11vw, 48px); }
+  .hero-copy > p:last-child { position: relative; z-index: 1; max-width: 330px; font-size: 14px; }
+  .create-panel { margin: 25px 0 45px; padding: 22px 17px; border-radius: 16px; }
+  .section-heading { align-items: start; flex-direction: column; gap: 8px; }
+  .form-row { grid-template-columns: 1fr; }
+  .workshop-card { padding: 19px; }
+}

@@ -1,50 +1,53 @@
 # Inscripción a talleres
 
-Aplicación web para administrar talleres de un centro cultural, sus cupos e inscripciones.
+Aplicación para administrar talleres de un centro cultural, sus cupos e inscripciones.
 
-## Opción seleccionada
-Opción A — Inscripción a talleres.
-
-## Funcionalidades previstas
+## Funcionalidades
 - Crear y listar talleres.
-- Inscribir participantes respetando el cupo.
-- Evitar inscripciones duplicadas por email (sin distinguir mayúsculas/minúsculas).
+- Inscribir participantes respetando el cupo y evitando duplicados por email.
 - Cancelar inscripciones y liberar lugares.
-- Consultar talleres disponibles y lugares restantes.
+- Consultar talleres disponibles y sus lugares restantes.
 
-## Tecnologías previstas
+## Tecnologías
 - Backend: Node.js, Express, MongoDB y Mongoose.
-- Frontend: React, TypeScript y Vite.
 - Backend tests: Jest y Supertest.
+- Frontend: React, TypeScript y Vite.
 - Frontend tests: Vitest y React Testing Library.
 
-## Estructura
-- `backend/`: API REST.
-- `frontend/`: interfaz React.
-- `docs/`: prompts, contrato de API y reflexión.
-- `.claude/skills/`: instrucciones especializadas para Claude Code.
+## Requisitos
+- Node.js 20.19 o posterior, o 22.12 o posterior (requisito de Vite 8).
+- MongoDB local o una instancia MongoDB accesible.
 
-## Requisitos previos
-Registrar aquí las versiones de Node.js y npm efectivamente utilizadas una vez preparado el entorno.
+## Backend local
+Desde `backend/`:
+1. Copiar `.env.example` como `.env` y ajustar `MONGODB_URI` a una base local de desarrollo.
+2. Instalar dependencias con `npm install`.
+3. Iniciar la API con `npm run dev` o `npm start`.
 
-## Configuración local
-Pendiente de completar después de crear frontend y backend:
-1. Clonar el repositorio.
-2. Instalar dependencias en cada aplicación.
-3. Crear los archivos `.env` a partir de los respectivos `.env.example`.
-4. Configurar una base de datos de desarrollo en MongoDB Atlas o local.
-5. Iniciar backend y frontend.
+La API escucha en el puerto indicado por `PORT` (3000 por defecto). El contrato está en `docs/api.md`.
+Configurar `CORS_ORIGINS` con los orígenes permitidos separados por coma; el valor de desarrollo predeterminado es `http://localhost:5173`.
+Si el resolvedor DNS del sistema no responde, `MONGODB_DNS_SERVERS` permite indicar servidores DNS separados por coma para la resolución SRV/TXT y de nodos Atlas. En esta máquina el DNS local de `127.0.0.1` no respondió; `8.8.8.8` resolvió correctamente durante el diagnóstico.
+
+## Frontend local
+Desde `frontend/`:
+1. Copiar `.env.example` como `.env` y confirmar que `VITE_API_BASE_URL` apunta a la API.
+2. Instalar dependencias con `npm install`.
+3. Iniciar Vite con `npm run dev`.
+
+La aplicación permite crear talleres, revisar cupos, inscribir participantes y cancelar inscripciones. Ejecutar `npm run build` para verificar el paquete de producción y `npm test` para las pruebas de interfaz.
+
+## Pruebas del backend
+Configurar `MONGODB_TEST_URI` para una base aislada cuyo nombre termine en `_test` o `-test`; la suite vacía y elimina esa base. No apuntar esa variable a una base con datos importantes. Sin esa variable, Jest ejecuta las validaciones HTTP y omite los casos de integración MongoDB.
+
+Desde `backend/`, ejecutar `npm test`.
 
 ## Variables de entorno
-Documentar los nombres de variables en los `.env.example`. No publicar valores reales.
-
-## Pruebas
-Documentar aquí los comandos reales de ejecución cuando se definan los `package.json`.
+Consultar `backend/.env.example`. Mantener los secretos en `.env` local y nunca publicar credenciales.
 
 ## Despliegue
-- Frontend: pendiente.
-- Backend/API: pendiente.
-- Base de datos: MongoDB Atlas.
+La preparación de despliegue está dirigida a Render (API) y Vercel (frontend), sin servicios externos configurados ni despliegue realizado. Los archivos `render.yaml` y `frontend/vercel.json` contienen la configuración local; los dominios y valores secretos se completan por separado en los paneles de cada proveedor. Ver [`docs/deployment.md`](docs/deployment.md).
+
+La fotografía del encabezado se sirve desde Unsplash; el crédito del fotógrafo enlaza a la publicación original y la interfaz requiere conexión externa para cargarla.
 
 ## Evidencias académicas
-Ver `docs/prompts.md` y `docs/reflexion.md`.
+Consultar `docs/prompts.md` y `docs/reflexion.md`.
